@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "bananavisuals",
+  "version": "1.0.0",
+  "name": "Banana Visuals",
+  "description": "Банановые HUD и эффекты",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.banana.BananaClient"] },
+  "depends": { "minecraft": "1.21.11", "fabricloader": ">=0.19.3", "fabric-api": "*", "java": ">=21" }
+}
