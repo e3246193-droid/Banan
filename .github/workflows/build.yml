@@ -1,0 +1,25 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: folders
+        run: |
+          mkdir -p src/main/java/dev/banana src/main/resources/assets/bananavisuals/lang
+          mv *.java src/main/java/dev/banana/
+          mv fabric.mod.json src/main/resources/
+          mv en_us.json ru_ru.json src/main/resources/assets/bananavisuals/lang/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.0
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banana-mod
+          path: build/libs/*.jar
